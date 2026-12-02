@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tulip bouquet</title>
+    <style>
+        :root {
+            --bg1: #fdf3ee;
+            --bg2: #f6dfe3;
+            --halo: #ffffff;
+            --halo-o: .55;
+            --ground: rgba(150, 90, 100, .22);
+            --paper-back: #dcbd9c;
+            --paper-front: #f8ebe0;
+            --paper-fold: #e8cfb8;
+            --leaf: #86a88f;
+            --leaf-d: #6a8e77;
+            --stem: #7ea288;
+            --ribbon: #c9456f;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg1: #2a1c26;
+                --bg2: #181018;
+                --halo: #e58aa8;
+                --halo-o: .14;
+                --ground: rgba(0, 0, 0, .45);
+                --paper-back: #8a6c55;
+                --paper-front: #e9d7c8;
+                --paper-fold: #cdb29c;
+                --leaf: #6f9a7c;
+                --leaf-d: #567f64;
+                --stem: #6f9a7c;
+                --ribbon: #e0598a;
+                color-scheme: dark;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg1: #2a1c26;
+            --bg2: #181018;
+            --halo: #e58aa8;
+            --halo-o: .14;
+            --ground: rgba(0, 0, 0, .45);
+            --paper-back: #8a6c55;
+            --paper-front: #e9d7c8;
+            --paper-fold: #cdb29c;
+            --leaf: #6f9a7c;
+            --leaf-d: #567f64;
+            --stem: #6f9a7c;
+            --ribbon: #e0598a;
+            color-scheme: dark;
+        }
+
+        html {
+            height: 100%;
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(ellipse at 50% 40%, var(--bg1), var(--bg2) 75%);
+            background-color: var(--bg2);
+        }
+
+        svg {
+            width: min(92vw, 520px);
+            height: auto;
+            max-height: 94vh;
+            display: block;
+        }
+
+        .sway {
+            transform-origin: 200px 440px;
+            animation: sway 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes sway {
+            from {
+                transform: rotate(-1.1deg);
+            }
+
+            to {
+                transform: rotate(1.1deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sway {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg viewBox="0 0 400 560" role="img"
+        aria-label="A bouquet of seven pastel tulips wrapped in paper and tied with a ribbon">
+        <defs>
+            <!-- One tulip head, base at (0,0), pointing up. Colours come from --a (shade), --b (mid), --c (light). -->
+            <g id="tulip">
+                <path fill="var(--a)"
+                    d="M-28,-12 C-34,-48 -24,-76 -14,-92 C-6,-78 4,-78 14,-92 C24,-76 34,-48 28,-12 C20,4 -20,4 -28,-12 Z" />
+                <path fill="var(--b)" d="M-28,-12 C-34,-46 -26,-70 -12,-86 C-2,-60 6,-34 2,2 C-14,2 -24,-2 -28,-12 Z" />
+                <path fill="var(--b)" d="M28,-12 C34,-46 26,-70 12,-86 C2,-60 -6,-34 -2,2 C14,2 24,-2 28,-12 Z" />
+                <path fill="var(--c)" d="M-14,-6 C-18,-40 -8,-70 0,-96 C8,-70 18,-40 14,-6 C6,4 -6,4 -14,-6 Z" />
+            </g>
+        </defs>
+
+        <circle cx="200" cy="235" r="175" fill="var(--halo)" opacity="var(--halo-o)" />
+        <ellipse cx="200" cy="540" rx="78" ry="9" fill="var(--ground)" />
+
+        <!-- back sheet of wrapping paper -->
+        <path d="M92 318 L308 318 L250 510 Q200 528 150 510 Z" fill="var(--paper-back)" />
+
+        <!-- leaves -->
+        <g fill="var(--leaf)">
+            <path d="M196 345 C150 335 95 295 60 215 C115 235 172 280 196 345 Z" />
+            <path d="M204 345 C250 335 305 295 340 215 C285 235 228 280 204 345 Z" />
+        </g>
+        <g fill="var(--leaf-d)">
+            <path d="M196 345 C170 325 140 292 126 248 C158 268 182 304 196 345 Z" />
+            <path d="M204 345 C230 325 260 292 274 248 C242 268 218 304 204 345 Z" />
+        </g>
+
+        <!-- stems and heads, back to front -->
+        <g class="sway" style="animation-duration:8s;animation-delay:-2s">
+            <path d="M200 440 Q221 201 232 112" fill="none" stroke="var(--stem)" stroke-width="5"
+                stroke-linecap="round" />
+            <g transform="translate(232 112) rotate(7) scale(.92)">
+                <use href="#tulip" style="--a:#c2406a;--b:#d9628a;--c:#ee8fae" />
+            </g>
+        </g>
+        <g class="sway" style="animation-duration:9s;animation-delay:-5s">
+            <path d="M200 440 Q176 215 160 122" fill="none" stroke="var(--stem)" stroke-width="5"
+                stroke-linecap="round" />
+            <g transform="translate(160 122) rotate(-8) scale(.9)">
+                <use href="#tulip" style="--a:#9b7fcb;--b:#b79ddd;--c:#d1beee" />
+            </g>
+        </g>
+        <g class="sway" style="animation-duration:7.5s;animation-delay:-1s">
+            <path d="M200 440 Q143 346 88 250" fill="none" stroke="var(--stem)" stroke-width="5"
+                stroke-linecap="round" />
+            <g transform="translate(88 250) rotate(-30) scale(.95)">
+                <use href="#tulip" style="--a:#e8b23a;--b:#f4cb5c;--c:#fbe08a" />
+            </g>
+        </g>
+        <g class="sway" style="animation-duration:8.5s;animation-delay:-4s">
+            <path d="M200 440 Q258 341 315 245" fill="none" stroke="var(--stem)" stroke-width="5"
+                stroke-linecap="round" />
+            <g transform="translate(315 245) rotate(30) scale(.95)">
+                <use href="#tulip" style="--a:#ee8a5f;--b:#f6a67f;--c:#fbc4a5" />
+            </g>
+        </g>
+        <g class="sway" style="animation-duration:9.5s;animation-delay:-3s">
+            <path d="M200 440 Q164 282 140 185" fill="none" stroke="var(--stem)" stroke-width="5"
+                stroke-linecap="round" />
+            <g transform="translate(140 185) rotate(-14)">
+                <use href="#tulip" style="--a:#d9cdc2;--b:#f1e8e0;--c:#fffaf5" />
+            </g>
+        </g>
+        <g class="sway" style="animation-duration:8s;animation-delay:-6s">
+            <path d="M200 440 Q238 277 262 180" fill="none" stroke="var(--stem)" stroke-width="5"
+                stroke-linecap="round" />
+            <g transform="translate(262 180) rotate(14)">
+                <use href="#tulip" style="--a:#e8b23a;--b:#f4cb5c;--c:#fbe08a" />
+            </g>
+        </g>
+        <g class="sway" style="animation-duration:10s;animation-delay:0s">
+            <path d="M200 440 Q204 300 200 150" fill="none" stroke="var(--stem)" stroke-width="5.5"
+                stroke-linecap="round" />
+            <g transform="translate(200 150) scale(1.08)">
+                <use href="#tulip" style="--a:#e0587a;--b:#f0809a;--c:#f9a9ba" />
+            </g>
+        </g>
+
+        <!-- front sheet of wrapping paper -->
+        <path d="M96 345 L304 305 L256 510 Q200 530 144 510 Z" fill="var(--paper-front)" />
+        <path d="M96 345 L304 305 L296 338 L120 380 Z" fill="var(--paper-fold)" opacity=".55" />
+        <path d="M168 512 L200 392 M232 512 L206 392" stroke="var(--paper-fold)" stroke-width="2" fill="none"
+            stroke-linecap="round" opacity=".7" />
+
+        <!-- ribbon and bow -->
+        <path d="M124 436 Q200 452 276 436 L273 456 Q200 472 127 456 Z" fill="var(--ribbon)" />
+        <g fill="var(--ribbon)">
+            <path d="M200 452 C178 430 150 436 156 456 C162 474 188 462 200 452 Z" />
+            <path d="M200 452 C222 430 250 436 244 456 C238 474 212 462 200 452 Z" />
+            <path d="M198 458 C190 480 178 496 168 506 L180 508 C190 498 200 480 202 460 Z" />
+            <path d="M202 458 C210 480 222 496 232 506 L220 508 C210 498 200 480 198 460 Z" />
+        </g>
+        <circle cx="200" cy="454" r="7" fill="var(--ribbon)" />
+        <circle cx="200" cy="454" r="7" fill="#000" opacity=".12" />
+    </svg>
+</body>
+
+</html>
