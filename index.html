@@ -3,620 +3,313 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Little Bouquet 🌷</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@400;500;600&display=swap"
-        rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #fff5f1;
-            --pink: #e9a1ad;
-            --dark-pink: #bb526d;
-            --green: #78977c;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background:
-                radial-gradient(ellipse at 50% 38%, #fffdf9 0%, #fce9e7 48%, #efd5d5 100%);
-            font-family: 'DM Serif Display', serif;
-        }
-
-        .scene {
-            position: relative;
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-        }
-
-        .glow {
-            position: absolute;
-            width: 340px;
-            height: 340px;
-            border-radius: 50%;
-            background: #fff;
-            filter: blur(85px);
-            opacity: .65;
-            top: 24%;
-            animation: glow 5s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow {
-            to {
-                opacity: .9;
-                transform: scale(1.12);
-            }
-        }
-
-        .heading {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            margin-bottom: -12px;
-            animation: fadeUp 1.5s ease both;
-        }
-
-        .heading h1 {
-            font-family: 'Caveat', cursive;
-            font-size: clamp(32px, 6vw, 47px);
-            font-weight: 500;
-            color: #a65c70;
-            margin: 0;
-        }
-
-        .heading p {
-            font-family: 'Caveat', cursive;
-            color: #b88b91;
-            font-size: 19px;
-            margin: 0;
-        }
-
-        svg {
-            position: relative;
-            z-index: 1;
-            width: min(94vw, 490px);
-            max-height: 70vh;
-            overflow: visible;
-            filter: drop-shadow(0 18px 18px rgba(126, 68, 77, .12));
-        }
-
-        .flower {
-            transform-box: fill-box;
-            transform-origin: center bottom;
-            animation: bloom 1.8s cubic-bezier(.2, .8, .2, 1) both;
-        }
-
-        .f1 {
-            animation-delay: .2s;
-        }
-
-        .f2 {
-            animation-delay: .4s;
-        }
-
-        .f3 {
-            animation-delay: .6s;
-        }
-
-        .f4 {
-            animation-delay: .8s;
-        }
-
-        .f5 {
-            animation-delay: 1s;
-        }
-
-        .f6 {
-            animation-delay: 1.2s;
-        }
-
-        .f7 {
-            animation-delay: 1.4s;
-        }
-
-        @keyframes bloom {
-            0% {
-                opacity: 0;
-                transform: scale(.15);
-            }
-
-            65% {
-                opacity: 1;
-                transform: scale(1.08);
-            }
-
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .sway {
-            transform-box: view-box;
-            transform-origin: 200px 440px;
-            animation: sway 6s ease-in-out infinite alternate;
-        }
-
-        .sway:nth-child(even) {
-            animation-duration: 7s;
-        }
-
-        @keyframes sway {
-            from {
-                transform: rotate(-1deg);
-            }
-
-            to {
-                transform: rotate(1.3deg);
-            }
-        }
-
-        .petal {
-            position: absolute;
-            top: -30px;
-            width: 12px;
-            height: 18px;
-            border-radius: 80% 10% 80% 10%;
-            background: linear-gradient(135deg, #f7c1ca, #dc8298);
-            opacity: 0;
-            animation: falling linear infinite;
-            pointer-events: none;
-        }
-
-        .petal:nth-child(1) {
-            left: 12%;
-            animation-duration: 11s;
-            animation-delay: 1s;
-        }
-
-        .petal:nth-child(2) {
-            left: 27%;
-            animation-duration: 14s;
-            animation-delay: 4s;
-        }
-
-        .petal:nth-child(3) {
-            left: 75%;
-            animation-duration: 12s;
-            animation-delay: 2s;
-        }
-
-        .petal:nth-child(4) {
-            left: 88%;
-            animation-duration: 15s;
-            animation-delay: 6s;
-        }
-
-        @keyframes falling {
-            0% {
-                opacity: 0;
-                transform: translate(0, 0) rotate(0deg);
-            }
-
-            15% {
-                opacity: .65;
-            }
-
-            85% {
-                opacity: .45;
-            }
-
-            100% {
-                opacity: 0;
-                transform: translate(55px, 105vh) rotate(420deg);
-            }
-        }
-
-        .message {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            margin-top: -5px;
-            animation: fadeUp 2s ease 1.4s both;
-        }
-
-        .message h2 {
-            font-family: 'Caveat', cursive;
-            font-size: clamp(25px, 5vw, 34px);
-            font-weight: 500;
-            color: #a65c70;
-            margin: 0;
-        }
-
-        .message p {
-            font-family: 'Caveat', cursive;
-            font-size: 19px;
-            color: #b98a91;
-            margin: 4px 0;
-        }
-
-        .heart {
-            display: inline-block;
-            color: #d77c91;
-            animation: heartbeat 1.8s ease-in-out infinite;
-        }
-
-        @keyframes heartbeat {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.25);
-            }
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                animation-iteration-count: 1 !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    <title>flowers</title>
 </head>
 
-<body>
-
-    <div class="scene">
-
-        <div class="glow"></div>
-
-        <div class="petal"></div>
-        <div class="petal"></div>
-        <div class="petal"></div>
-        <div class="petal"></div>
-
-        <header class="heading">
-            <h1>A little bouquet for you</h1>
-            <p>Picked with love, just for you.</p>
-        </header>
-
-        <svg viewBox="0 0 400 560" role="img" aria-label="A romantic bouquet of seven blooming pastel tulips">
-
-            <defs>
-
-                <!-- Petal gradients -->
-
-                <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ffd1d8" />
-                    <stop offset="45%" stop-color="#f08da6" />
-                    <stop offset="100%" stop-color="#bc506f" />
-                </linearGradient>
-
-                <linearGradient id="peach" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ffe1c8" />
-                    <stop offset="55%" stop-color="#f4a47f" />
-                    <stop offset="100%" stop-color="#d2765d" />
-                </linearGradient>
-
-                <linearGradient id="lavender" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#f0e1ff" />
-                    <stop offset="55%" stop-color="#bda2df" />
-                    <stop offset="100%" stop-color="#8b6cae" />
-                </linearGradient>
-
-                <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#fff3bc" />
-                    <stop offset="55%" stop-color="#f5ce69" />
-                    <stop offset="100%" stop-color="#d9a13b" />
-                </linearGradient>
-
-                <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#fffef6" />
-                    <stop offset="60%" stop-color="#f1e1d5" />
-                    <stop offset="100%" stop-color="#d5b9a8" />
-                </linearGradient>
-
-                <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#fff5e9" />
-                    <stop offset="50%" stop-color="#eed9ca" />
-                    <stop offset="100%" stop-color="#d9b9a7" />
-                </linearGradient>
-
-                <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#f29caf" />
-                    <stop offset="50%" stop-color="#cf597a" />
-                    <stop offset="100%" stop-color="#a63d61" />
-                </linearGradient>
-
-                <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#b4cbb0" />
-                    <stop offset="100%" stop-color="#547d63" />
-                </linearGradient>
-
-                <radialGradient id="halo">
-                    <stop offset="0%" stop-color="#fff" stop-opacity=".9" />
-                    <stop offset="100%" stop-color="#fff" stop-opacity="0" />
-                </radialGradient>
-
-                <!-- Tulip shape -->
-
-                <g id="tulip">
-
-                    <path d="M-29,-12
-                             C-39,-45 -27,-75 -15,-94
-                             C-8,-79 0,-75 0,-75
-                             C8,-75 16,-79 23,-94
-                             C34,-68 38,-37 29,-12
-                             C20,8 -20,8 -29,-12Z" fill="var(--flower)" />
-
-                    <path d="M-28,-12
-                             C-33,-48 -22,-73 -13,-86
-                             C-4,-60 0,-30 -3,3
-                             C-17,3 -26,-3 -28,-12Z" fill="var(--light)" opacity=".9" />
-
-                    <path d="M28,-12
-                             C33,-48 22,-73 13,-86
-                             C4,-60 0,-30 3,3
-                             C17,3 26,-3 28,-12Z" fill="var(--dark)" opacity=".55" />
-
-                    <path d="M-13,-8
-                             C-18,-42 -7,-72 0,-98
-                             C9,-68 17,-36 13,-8
-                             C7,5 -7,5 -13,-8Z" fill="var(--light)" />
-
-                    <path d="M0,-96 C2,-72 5,-39 0,-9" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35" />
-
-                    <ellipse cx="0" cy="-12" rx="17" ry="4" fill="#fff" opacity=".12" />
-
-                </g>
-
-            </defs>
-
-            <!-- Background glow -->
-
-            <circle cx="200" cy="230" r="190" fill="url(#halo)" />
-
-            <ellipse cx="200" cy="535" rx="85" ry="10" fill="#a36c75" opacity=".14" />
-
-            <!-- Back wrapping -->
-
-            <path d="M92 320 L308 320 L253 515
-                     Q200 536 147 515Z" fill="#d9b9a2" />
-
-            <!-- Leaves -->
-
-            <g fill="url(#leaf)">
-
-                <path d="M195 385
-                         C145 345 88 297 61 220
-                         C119 246 178 296 195 385Z" />
-
-                <path d="M205 385
-                         C255 345 312 297 339 220
-                         C281 246 222 296 205 385Z" />
-
-                <path d="M194 390
-                         C155 355 134 317 120 267
-                         C164 292 186 343 194 390Z" />
-
-                <path d="M206 390
-                         C245 355 266 317 280 267
-                         C236 292 214 343 206 390Z" />
-
-                <path d="M190 405
-                         C155 387 124 354 106 318
-                         C147 337 177 369 190 405Z" />
-
-                <path d="M210 405
-                         C245 387 276 354 294 318
-                         C253 337 223 369 210 405Z" />
-
-            </g>
-
-            <!-- Leaf veins -->
-
-            <g stroke="#e3f0d9" stroke-width="1.3" opacity=".35" fill="none">
-
-                <path d="M195 385 Q135 292 61 220" />
-                <path d="M205 385 Q265 292 339 220" />
-                <path d="M194 390 Q151 318 120 267" />
-                <path d="M206 390 Q249 318 280 267" />
-
-            </g>
-
-            <!-- Flowers -->
-
-            <g class="sway">
-
-                <g class="flower f1">
-                    <path d="M200 445 Q220 230 232 112" stroke="#72977d" stroke-width="5" fill="none"
-                        stroke-linecap="round" />
-                    <g transform="translate(232 112) rotate(7) scale(.94)"
-                        style="--flower:#c85c7b;--light:#f5a5b8;--dark:#963b60">
-                        <use href="#tulip" />
-                    </g>
-                </g>
-
-            </g>
-
-            <g class="sway">
-
-                <g class="flower f2">
-                    <path d="M200 445 Q176 225 160 122" stroke="#72977d" stroke-width="5" fill="none"
-                        stroke-linecap="round" />
-                    <g transform="translate(160 122) rotate(-8) scale(.91)"
-                        style="--flower:#a78acb;--light:#dfcdf5;--dark:#78609f">
-                        <use href="#tulip" />
-                    </g>
-                </g>
-
-            </g>
-
-            <g class="sway">
-
-                <g class="flower f3">
-                    <path d="M200 445 Q143 346 88 250" stroke="#72977d" stroke-width="5" fill="none"
-                        stroke-linecap="round" />
-                    <g transform="translate(88 250) rotate(-30)"
-                        style="--flower:#e4b54d;--light:#fff0a8;--dark:#bc862d">
-                        <use href="#tulip" />
-                    </g>
-                </g>
-
-            </g>
-
-            <g class="sway">
-
-                <g class="flower f4">
-                    <path d="M200 445 Q258 341 315 245" stroke="#72977d" stroke-width="5" fill="none"
-                        stroke-linecap="round" />
-                    <g transform="translate(315 245) rotate(30)"
-                        style="--flower:#ed956f;--light:#ffd0ad;--dark:#bd654d">
-                        <use href="#tulip" />
-                    </g>
-                </g>
-
-            </g>
-
-            <g class="sway">
-
-                <g class="flower f5">
-                    <path d="M200 445 Q164 282 140 185" stroke="#72977d" stroke-width="5" fill="none"
-                        stroke-linecap="round" />
-                    <g transform="translate(140 185) rotate(-14)"
-                        style="--flower:#e7d8cd;--light:#fffdf5;--dark:#c5a99a">
-                        <use href="#tulip" />
-                    </g>
-                </g>
-
-            </g>
-
-            <g class="sway">
-
-                <g class="flower f6">
-                    <path d="M200 445 Q238 277 262 180" stroke="#72977d" stroke-width="5" fill="none"
-                        stroke-linecap="round" />
-                    <g transform="translate(262 180) rotate(14)"
-                        style="--flower:#e7b54b;--light:#fff0aa;--dark:#bb842e">
-                        <use href="#tulip" />
-                    </g>
-                </g>
-
-            </g>
-
-            <g class="sway">
-
-                <g class="flower f7">
-                    <path d="M200 445 Q204 300 200 150" stroke="#72977d" stroke-width="5.5" fill="none"
-                        stroke-linecap="round" />
-                    <g transform="translate(200 150) scale(1.08)"
-                        style="--flower:#d96883;--light:#ffaabd;--dark:#a53c61">
-                        <use href="#tulip" />
-                    </g>
-                </g>
-
-            </g>
-
-            <!-- Front wrapping -->
-
-            <path d="M96 345 L304 305 L256 510
-                     Q200 532 144 510Z" fill="url(#paper)" />
-
-            <path d="M96 345 L304 305 L296 338
-                     L120 380Z" fill="#fff8ef" opacity=".7" />
-
-            <path d="M96 345 L200 392 L304 305" fill="none" stroke="#fff" stroke-width="2" opacity=".5" />
-
-            <path d="M168 512 L200 392 L232 512" stroke="#c4a48f" stroke-width="1.6" fill="none" opacity=".5" />
-
-            <!-- Paper texture details -->
-
-            <path d="M111 383 Q155 405 170 499" stroke="#fff" stroke-width="1.5" opacity=".4" fill="none" />
-
-            <path d="M288 350 Q254 405 240 499" stroke="#fff" stroke-width="1.5" opacity=".4" fill="none" />
-
-            <!-- Ribbon -->
-
-            <path d="M124 436 Q200 452 276 436
-                     L273 456 Q200 472 127 456Z" fill="url(#ribbon)" />
-
-            <path d="M131 439 Q200 455 269 439" stroke="#ffd6dc" stroke-width="1.5" fill="none" opacity=".65" />
-
-            <!-- Bow -->
-
-            <g fill="url(#ribbon)">
-
-                <path d="M200 452
-                         C178 430 143 429 151 453
-                         C156 475 186 465 200 452Z" />
-
-                <path d="M200 452
-                         C222 430 257 429 249 453
-                         C244 475 214 465 200 452Z" />
-
-                <path d="M198 458
-                         C190 480 178 496 168 506
-                         L180 509
-                         C192 493 201 475 202 460Z" />
-
-                <path d="M202 458
-                         C210 480 222 496 232 506
-                         L220 509
-                         C208 493 199 475 198 460Z" />
-
-            </g>
-
-            <!-- Ribbon highlights -->
-
-            <path d="M155 446 Q171 438 189 451" stroke="#ffd4dd" stroke-width="2" fill="none" opacity=".7" />
-
-            <path d="M245 446 Q229 438 211 451" stroke="#ffd4dd" stroke-width="2" fill="none" opacity=".7" />
-
-            <ellipse cx="200" cy="454" rx="8" ry="9" fill="#a83e61" />
-
-            <ellipse cx="198" cy="451" rx="3" ry="4" fill="#ffc5d1" opacity=".65" />
-
-            <!-- Tiny decorative hearts -->
-
-            <g fill="#d98b9d" opacity=".7">
-                <path d="M75 165 C64 151 46 165 75 184 C104 165 86 151 75 165Z" />
-                <path d="M327 153 C319 143 305 153 327 168 C349 153 335 143 327 153Z" />
-            </g>
-
-        </svg>
-
-        <div class="message">
-            <h2>Just because you deserve flowers.</h2>
-            <p>And a little reminder that you're special <span class="heart">♥</span></p>
+<body class="container">
+    <!-- Pembuat code: https://codepen.io/mdusmanansari/pen/BamepLe -->
+    <div class="night"></div>
+    <div class="flowers">
+        <div class="flower flower--1">
+            <div class="flower__leafs flower__leafs--1">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+                <div class="flower__line__leaf flower__line__leaf--5"></div>
+                <div class="flower__line__leaf flower__line__leaf--6"></div>
+            </div>
         </div>
 
-    </div>
+        <div class="flower flower--2">
+            <div class="flower__leafs flower__leafs--2">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
 
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+
+        <div class="flower flower--3">
+            <div class="flower__leafs flower__leafs--3">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:1.2s">
+            <div class="flower__g-long">
+                <div class="flower__g-long__top"></div>
+                <div class="flower__g-long__bottom"></div>
+            </div>
+        </div>
+
+        <div class="growing-grass">
+            <div class="flower__grass flower__grass--1">
+                <div class="flower__grass--top"></div>
+                <div class="flower__grass--bottom"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                <div class="flower__grass__overlay"></div>
+            </div>
+        </div>
+
+        <div class="growing-grass">
+            <div class="flower__grass flower__grass--2">
+                <div class="flower__grass--top"></div>
+                <div class="flower__grass--bottom"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+                <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                <div class="flower__grass__overlay"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:2.4s">
+            <div class="flower__g-right flower__g-right--1">
+                <div class="leaf"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:2.8s">
+            <div class="flower__g-right flower__g-right--2">
+                <div class="leaf"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:2.8s">
+            <div class="flower__g-front">
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8">
+                    <div class="flower__g-front__leaf"></div>
+                </div>
+                <div class="flower__g-front__line"></div>
+            </div>
+        </div>
+
+        <div class="grow-ans" style="--d:3.2s">
+            <div class="flower__g-fr">
+                <div class="leaf"></div>
+                <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+                <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+                <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+                <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+                <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+                <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+                <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+                <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--0">
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:2.2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.4s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--1">
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.8s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--2">
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.4s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--3">
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--4">
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--5">
+            <div class="grow-ans" style="--d:4s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--6">
+            <div class="grow-ans" style="--d:4.2s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.4s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.6s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:4.8s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+
+        <div class="long-g long-g--7">
+            <div class="grow-ans" style="--d:3s">
+                <div class="leaf leaf--0"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.2s">
+                <div class="leaf leaf--1"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.5s">
+                <div class="leaf leaf--2"></div>
+            </div>
+            <div class="grow-ans" style="--d:3.6s">
+                <div class="leaf leaf--3"></div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
 </body>
 
 </html>
